@@ -79,6 +79,23 @@ document.addEventListener('click',e=>{const id=e.target.id;
   if(id==='bLogin')login();else if(id==='bLogout')logout();else if(id==='bRetry'){onlineState='wait';renderOnline();initOnline();}});
 """ + s[end:]
 
+# ---------- ranking anterior (versión Claude), fijo ----------
+import json, html
+from collections import defaultdict
+RA = json.loads((HERE / 'ranking_anterior.json').read_text())
+J = RA['jugadores']; T = defaultdict(lambda: [0, 0])
+for fecha, gan, js in RA['partidas']:
+    for u in js: T[u][1] += 1
+    if gan in J: T[gan][0] += 1
+bots = sum(1 for p in RA['partidas'] if p[1].startswith('bot:'))
+rows = sorted(T.items(), key=lambda kv: (-kv[1][0], -kv[1][0] / kv[1][1], -kv[1][1]))
+tb = ''.join(f'<tr><td>{i+1}</td><td>{html.escape(J[u])}</td><td>{g}</td><td>{n}</td><td>{round(g*100/n)}%</td></tr>' for i, (u, (g, n)) in enumerate(rows))
+OLD = (f'<details class="old"><summary>Ranking anterior (versión en Claude)</summary>'
+       f'<p style="color:var(--mut);font-size:14px">{html.escape(RA["nota"])} Ganaron los bots {bots} veces.</p>'
+       f'<table class="rk"><thead><tr><th>#</th><th>Jugador</th><th>Puntos</th><th>Jugadas</th><th>% ganadas</th></tr></thead><tbody>{tb}</tbody></table></details>')
+R("async function openRank(){", "async function openRank(){await openRank0();$('rankB').insertAdjacentHTML('beforeend',OLDRANK);}\nconst OLDRANK=" + json.dumps(OLD) + ";\nasync function openRank0(){")
+R("[hidden]{display:none!important}\n.acct", "[hidden]{display:none!important}\n.old{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}\n.old summary{cursor:pointer;font-weight:700;font-size:17px;min-height:44px;display:flex;align-items:center}\n.acct")
+
 # ---------- service worker (funciona sin internet contra la computadora) ----------
 R("initOnline();\n\n}", """initOnline();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

@@ -1,0 +1,15 @@
+{"nota":"29 partidas online jugadas en la versión de Claude (5 al 8 de diciembre de 2026). Agus y Tina jugaron desde la misma cuenta.",
+ "jugadores":{"zYk":"Lucas","2Wad":"Paola","Qy53":"Agus / Tina","2Nx":"Valen","VQV":"lauty","qAo":"Tato"},
+ "partidas":[
+ ["2026-12-05","Qy53",["zYk","2Wad","Qy53"]],["2026-12-05","Qy53",["zYk","2Wad","Qy53"]],
+ ["2026-12-06","Qy53",["zYk","2Wad","Qy53"]],["2026-12-06","zYk",["zYk","2Wad","Qy53","qAo"]],["2026-12-06","zYk",["zYk","2Wad","Qy53","qAo"]],
+ ["2026-12-06","zYk",["2Wad","Qy53","zYk"]],["2026-12-06","2Wad",["zYk","2Wad","Qy53"]],["2026-12-06","Qy53",["2Wad","Qy53"]],
+ ["2026-12-06","Qy53",["zYk","2Wad","Qy53"]],["2026-12-06","2Wad",["2Wad","Qy53","zYk"]],["2026-12-06","bot:Marta",["2Wad","Qy53"]],
+ ["2026-12-06","Qy53",["2Wad","Qy53"]],["2026-12-06","Qy53",["2Wad","Qy53"]],
+ ["2026-12-07","VQV",["zYk","2Wad","VQV"]],["2026-12-07","2Wad",["zYk","2Wad","VQV"]],["2026-12-07","VQV",["zYk","VQV","2Wad"]],
+ ["2026-12-07","VQV",["zYk","2Wad","VQV","Qy53"]],["2026-12-07","VQV",["2Wad","Qy53","VQV"]],
+ ["2026-12-07","bot:Marta",["2Wad","Qy53"]],["2026-12-07","bot:Marta",["2Wad","Qy53"]],["2026-12-07","bot:Marta",["2Wad","Qy53"]],
+ ["2026-12-07","2Nx",["2Wad","2Nx","Qy53"]],["2026-12-07","Qy53",["2Wad","2Nx","Qy53"]],["2026-12-07","2Wad",["2Wad","Qy53","2Nx"]],
+ ["2026-12-07","zYk",["2Wad","Qy53","zYk","2Nx"]],
+ ["2026-12-08","2Nx",["Qy53","2Nx"]],["2026-12-08","Qy53",["Qy53","2Wad","2Nx"]],["2026-12-08","2Wad",["Qy53","2Wad","2Nx"]],["2026-12-08","2Wad",["Qy53","2Wad","2Nx"]]
+ ]}

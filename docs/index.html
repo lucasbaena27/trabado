@@ -150,6 +150,8 @@ button:focus-visible,select:focus-visible,.cd:focus-visible,.slot:focus-visible{
 .seats li{background:#00000045;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px}
 .code{font-size:34px;font-weight:900;letter-spacing:.08em}
 [hidden]{display:none!important}
+.old{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.old summary{cursor:pointer;font-weight:700;font-size:17px;min-height:44px;display:flex;align-items:center}
 .acct{margin:0;font-size:13px;color:#d8e3f2}
 .lnk{background:none;border:0;color:#fff;text-decoration:underline;padding:0;min-height:0;font:inherit;cursor:pointer}
 .rc{display:inline-grid;justify-items:center;gap:1px}
@@ -673,7 +675,9 @@ function saveResult(){
   const w=G.winner>=0?G.pl[G.winner]:null;
   db.doc(`resultados/${CODE}-${G.gid}`).set({code:CODE,gid:G.gid,t:Date.now(),jugadores:hs.map(p=>({uid:p.uid,name:p.name})),ganador:w&&!w.bot?w.uid:null,ganadorBot:w&&w.bot?w.name:null}).catch(()=>{});
 }
-async function openRank(){
+async function openRank(){await openRank0();$('rankB').insertAdjacentHTML('beforeend',OLDRANK);}
+const OLDRANK="<details class=\"old\"><summary>Ranking anterior (versi\u00f3n en Claude)</summary><p style=\"color:var(--mut);font-size:14px\">29 partidas online jugadas en la versi\u00f3n de Claude (5 al 8 de diciembre de 2026). Agus y Tina jugaron desde la misma cuenta. Ganaron los bots 4 veces.</p><table class=\"rk\"><thead><tr><th>#</th><th>Jugador</th><th>Puntos</th><th>Jugadas</th><th>% ganadas</th></tr></thead><tbody><tr><td>1</td><td>Agus / Tina</td><td>9</td><td>26</td><td>35%</td></tr><tr><td>2</td><td>Paola</td><td>6</td><td>28</td><td>21%</td></tr><tr><td>3</td><td>lauty</td><td>4</td><td>5</td><td>80%</td></tr><tr><td>4</td><td>Lucas</td><td>4</td><td>14</td><td>29%</td></tr><tr><td>5</td><td>Valen</td><td>2</td><td>8</td><td>25%</td></tr><tr><td>6</td><td>Tato</td><td>0</td><td>2</td><td>0%</td></tr></tbody></table></details>";
+async function openRank0(){
   $('ovRank').classList.add('open');$('rankB').innerHTML='<p>Cargando…</p>';
   try{
     const s=await db.collection('resultados').limit(1000).get();
